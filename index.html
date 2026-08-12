@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ace Barbers — Where Style Meets Craft</title>
+  <meta name="description" content="Ace Barbers is a premium barbershop offering precision haircuts, beard grooming, and hot towel shaves in a relaxed, welcoming atmosphere.">
+  <meta name="theme-color" content="#060607">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♠️</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__brand" aria-label="Ace Barbers home">
+        <span class="nav__logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="30" height="30">
+            <rect x="4" y="8" width="20" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-8 14 21)"/>
+            <rect x="16" y="6" width="20" height="26" rx="2" fill="#0a0a0a" stroke="currentColor" stroke-width="1.5" transform="rotate(8 26 19)"/>
+            <text x="20" y="18" font-size="9" fill="currentColor" font-family="Playfair Display, serif" transform="rotate(8 26 19)">A</text>
+          </svg>
+        </span>
+        <span class="nav__name">Ace Barbers</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#booking">Book appointment</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contacts</a>
+      </nav>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="nav__toggle-line"></span>
+        <span class="nav__toggle-line"></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#booking">Book appointment</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#barber">The Barber</a>
+      <a href="#contact">Contacts</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__media" role="img" aria-label="Barber's hands holding scissors and a trimmer, ready to work">
+        <div class="hero__scrim"></div>
+      </div>
+
+      <div class="hero__content">
+        <h1 class="hero__heading">
+          <span class="reveal-line"><span class="reveal-text">Where</span></span>
+          <span class="reveal-line"><span class="reveal-text">Style</span> <span class="hero__script reveal-text">Meets Craft</span></span>
+        </h1>
+      </div>
+
+      <a href="#booking" class="hero__cta reveal-up">
+        <span>Book appointment</span>
+        <span class="hero__cta-arrow" aria-hidden="true">&#8594;</span>
+      </a>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="services" id="services">
+      <h2 class="section-heading reveal-up">Our services</h2>
+
+      <ul class="service-list">
+        <li class="service-row reveal-up">
+          <span class="service-row__arrow" aria-hidden="true">&#8594;</span>
+          <div class="service-row__info">
+            <h3>Classic Haircut</h3>
+            <p>Precision cut tailored to your style and face shape.</p>
+          </div>
+          <div class="service-row__price"><span class="price-label">From</span> <span class="price-value">$35</span></div>
+        </li>
+        <li class="service-row reveal-up">
+          <span class="service-row__arrow" aria-hidden="true">&#8594;</span>
+          <div class="service-row__info">
+            <h3>Skin Fade</h3>
+            <p>Clean fade with seamless blending and sharp detailing.</p>
+          </div>
+          <div class="service-row__price"><span class="price-label">From</span> <span class="price-value">$40</span></div>
+        </li>
+        <li class="service-row reveal-up">
+          <span class="service-row__arrow" aria-hidden="true">&#8594;</span>
+          <div class="service-row__info">
+            <h3>Beard Trim &amp; Shape</h3>
+            <p>Expert beard sculpting, lining, and finishing.</p>
+          </div>
+          <div class="service-row__price"><span class="price-label">From</span> <span class="price-value">$25</span></div>
+        </li>
+        <li class="service-row reveal-up">
+          <span class="service-row__arrow" aria-hidden="true">&#8594;</span>
+          <div class="service-row__info">
+            <h3>Hot Towel Shave</h3>
+            <p>Traditional straight razor shave with hot towel treatment.</p>
+          </div>
+          <div class="service-row__price"><span class="price-label">From</span> <span class="price-value">$30</span></div>
+        </li>
+        <li class="service-row reveal-up">
+          <span class="service-row__arrow" aria-hidden="true">&#8594;</span>
+          <div class="service-row__info">
+            <h3>Haircut &amp; Beard Combo</h3>
+            <p>Complete grooming experience with haircut and beard styling.</p>
+          </div>
+          <div class="service-row__price"><span class="price-label">From</span> <span class="price-value">$55</span></div>
+        </li>
+        <li class="service-row reveal-up">
+          <span class="service-row__arrow" aria-hidden="true">&#8594;</span>
+          <div class="service-row__info">
+            <h3>Kids Haircut</h3>
+            <p>Stylish cuts for young gentlemen (under 12).</p>
+          </div>
+          <div class="service-row__price"><span class="price-label">From</span> <span class="price-value">$25</span></div>
+        </li>
+        <li class="service-row reveal-up">
+          <span class="service-row__arrow" aria-hidden="true">&#8594;</span>
+          <div class="service-row__info">
+            <h3>Senior Haircut</h3>
+            <p>Professional haircut for gentlemen aged 65+.</p>
+          </div>
+          <div class="service-row__price"><span class="price-label">From</span> <span class="price-value">$25</span></div>
+        </li>
+        <li class="service-row reveal-up">
+          <span class="service-row__arrow" aria-hidden="true">&#8594;</span>
+          <div class="service-row__info">
+            <h3>Premium Grooming Package</h3>
+            <p>Haircut, beard trim, hot towel shave, wash, and styling.</p>
+          </div>
+          <div class="service-row__price"><span class="price-label">From</span> <span class="price-value">$75</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="gallery" id="gallery">
+      <h2 class="section-heading reveal-up">Gallery</h2>
+
+      <div class="gallery__marquee reveal-up">
+        <div class="marquee-viewport" data-marquee data-direction="left" data-speed="26">
+          <div class="marquee-row__track" data-marquee-track>
+            <img src="https://picsum.photos/id/1005/600/450" alt="Gallery photo 1" loading="lazy">
+            <img src="https://picsum.photos/id/1011/600/450" alt="Gallery photo 2" loading="lazy">
+            <img src="https://picsum.photos/id/1015/600/450" alt="Gallery photo 3" loading="lazy">
+            <img src="https://picsum.photos/id/1016/600/450" alt="Gallery photo 4" loading="lazy">
+            <img src="https://picsum.photos/id/1018/600/450" alt="Gallery photo 5" loading="lazy">
+            <img src="https://picsum.photos/id/1020/600/450" alt="Gallery photo 6" loading="lazy">
+            <img src="https://picsum.photos/id/1024/600/450" alt="Gallery photo 7" loading="lazy">
+            <img src="https://picsum.photos/id/1027/600/450" alt="Gallery photo 8" loading="lazy">
+          </div>
+        </div>
+        <div class="marquee-viewport" data-marquee data-direction="right" data-speed="22">
+          <div class="marquee-row__track" data-marquee-track>
+            <img src="https://picsum.photos/id/1035/600/450" alt="Gallery photo 9" loading="lazy">
+            <img src="https://picsum.photos/id/1041/600/450" alt="Gallery photo 10" loading="lazy">
+            <img src="https://picsum.photos/id/1043/600/450" alt="Gallery photo 11" loading="lazy">
+            <img src="https://picsum.photos/id/1050/600/450" alt="Gallery photo 12" loading="lazy">
+            <img src="https://picsum.photos/id/1053/600/450" alt="Gallery photo 13" loading="lazy">
+            <img src="https://picsum.photos/id/1060/600/450" alt="Gallery photo 14" loading="lazy">
+            <img src="https://picsum.photos/id/1062/600/450" alt="Gallery photo 15" loading="lazy">
+            <img src="https://picsum.photos/id/1069/600/450" alt="Gallery photo 16" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="testimonials" id="testimonials">
+      <div class="testimonials__head">
+        <h2 class="section-heading reveal-up">What They Say</h2>
+        <div class="testimonials__rating reveal-up">
+          <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span>5.0 (1250 reviews)</span>
+        </div>
+      </div>
+
+      <div class="testimonials__marquee reveal-up" data-marquee data-direction="left" data-speed="18" role="region" aria-label="Client testimonials, drag to browse">
+        <div class="testimonials__track" data-marquee-track>
+          <blockquote class="testimonial">
+            <time datetime="2026-04-18">18.04.2026</time>
+            <p>&ldquo;Sharpest fade I&rsquo;ve ever had &mdash; pure craft.&rdquo;</p>
+            <cite>Marcus T.</cite>
+          </blockquote>
+          <blockquote class="testimonial">
+            <time datetime="2026-05-27">27.05.2026</time>
+            <p>&ldquo;Walked out feeling like a brand new man.&rdquo;</p>
+            <cite>Daniel R.</cite>
+          </blockquote>
+          <blockquote class="testimonial">
+            <time datetime="2026-06-09">09.06.2026</time>
+            <p>&ldquo;Best barbershop in town, hands down.&rdquo;</p>
+            <cite>Elias V.</cite>
+          </blockquote>
+          <blockquote class="testimonial">
+            <time datetime="2026-06-21">21.06.2026</time>
+            <p>&ldquo;Consistent, precise, and never rushed. Every visit.&rdquo;</p>
+            <cite>Noah P.</cite>
+          </blockquote>
+          <blockquote class="testimonial">
+            <time datetime="2026-07-05">05.07.2026</time>
+            <p>&ldquo;The hot towel shave alone is worth the trip.&rdquo;</p>
+            <cite>Ryan K.</cite>
+          </blockquote>
+          <blockquote class="testimonial">
+            <time datetime="2026-07-19">19.07.2026</time>
+            <p>&ldquo;Found my barber for life. Ask for Oliver.&rdquo;</p>
+            <cite>James H.</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MEET THE BARBER ============ -->
+    <section class="barber" id="barber">
+      <h2 class="section-heading reveal-up">Meet the Barber</h2>
+      <div class="barber__grid">
+        <div class="barber__photo reveal-up">
+          <img src="assets/images/team-1.jpg" alt="Portrait of Oliver Hayes, founder and master barber" loading="lazy">
+        </div>
+        <div class="barber__content reveal-up">
+          <p class="barber__eyebrow">Founder &amp; Master Barber</p>
+          <h3 class="barber__name">Oliver Hayes</h3>
+          <p class="barber__bio">Fifteen years behind the chair taught Oliver one thing: a great cut is equal parts precision and instinct. Trained in classic barbering and built for modern fades, he founded Ace Barbers on a simple idea &mdash; one barber, one client, full attention, every time.</p>
+          <div class="barber__signature">
+            <span class="barber__signature-label">Signature Style</span>
+            <p class="barber__signature-text">Sharp fades, textured crops, and hot towel finishes &mdash; built to move with you, not just look good in the mirror.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NUMBERS ============ -->
+    <section class="numbers">
+      <h2 class="section-heading reveal-up">The Numbers</h2>
+      <div class="numbers__grid">
+        <div class="stat reveal-up">
+          <span class="stat__value" data-count-to="15" data-suffix="+">0</span>
+          <span class="stat__label">Years of experience</span>
+        </div>
+        <div class="stat reveal-up">
+          <span class="stat__value" data-count-to="12" data-suffix="k">0</span>
+          <span class="stat__label">Happy clients</span>
+        </div>
+        <div class="stat reveal-up">
+          <span class="stat__value" data-count-to="5" data-decimal="1">0</span>
+          <span class="stat__label">Client rating</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOKING ============ -->
+    <section class="booking" id="booking">
+      <div class="booking__head">
+        <h2 class="section-heading section-heading--tight reveal-up">Book Your Next Cut</h2>
+        <p class="booking__lede reveal-up">Choose a service, pick a time, and we&rsquo;ll confirm.</p>
+      </div>
+
+      <form class="booking__form reveal-up" id="bookingForm" novalidate>
+        <input type="hidden" name="master" value="Oliver Hayes">
+
+        <div class="master-preview" id="masterPreview">
+          <img src="assets/images/team-1.jpg" alt="Oliver Hayes, master barber" id="masterPreviewImg">
+          <div class="master-preview__info">
+            <span class="master-preview__name" id="masterPreviewName">Oliver Hayes</span>
+            <span class="master-preview__role">Founder &amp; Master Barber</span>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="Classic Haircut">Classic Haircut &mdash; $35</option>
+              <option value="Skin Fade">Skin Fade &mdash; $40</option>
+              <option value="Beard Trim &amp; Shape">Beard Trim &amp; Shape &mdash; $25</option>
+              <option value="Hot Towel Shave">Hot Towel Shave &mdash; $30</option>
+              <option value="Haircut &amp; Beard Combo">Haircut &amp; Beard Combo &mdash; $55</option>
+              <option value="Kids Haircut">Kids Haircut &mdash; $25</option>
+              <option value="Senior Haircut">Senior Haircut &mdash; $25</option>
+              <option value="Premium Grooming Package">Premium Grooming Package &mdash; $75</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">Preferred date</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="John Smith" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 (310) 555-0163" autocomplete="tel" required>
+          </div>
+        </div>
+
+        <div class="booking__actions">
+          <button type="submit" class="btn--cta">
+            <span>Confirm appointment</span>
+            <span class="btn--cta-arrow" aria-hidden="true">&#8594;</span>
+          </button>
+          <button type="reset" class="booking__reset">Start over</button>
+        </div>
+
+        <p class="booking__status" id="bookingStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="booking__contact">
+        <p>7425 Melrose Ave, Los Angeles, CA 90046</p>
+        <p><a href="tel:+13105550163">+1 (310) 555-0163</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="contact">
+    <div class="footer__top">
+      <div class="footer__media" role="img" aria-label="Close-up of a barber's hands holding scissors and a trimmer"></div>
+      <div class="footer__intro">
+        <h2 class="footer__wordmark">Ace Barbers</h2>
+        <p class="footer__copy">At Ace Barbers, every appointment is built around <strong>precision, craftsmanship, and personal style.</strong> Our experienced barbers combine classic techniques with modern trends to deliver sharp haircuts, expert beard grooming, and a <strong>relaxed experience in a welcoming atmosphere.</strong></p>
+      </div>
+      <div class="footer__hours">
+        <p class="footer__hours-title">Opening Hours:</p>
+        <p>Mon to Fri: 9.00am &ndash; 8.30pm</p>
+        <p>Sat: 10.00am &ndash; 6.30pm</p>
+        <p>Sun: Closed</p>
+      </div>
+    </div>
+
+    <div class="footer__divider" aria-hidden="true"></div>
+
+    <div class="footer__bottom">
+      <a href="#top" class="nav__brand footer__brand">
+        <span class="nav__logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="26" height="26">
+            <rect x="4" y="8" width="20" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-8 14 21)"/>
+            <rect x="16" y="6" width="20" height="26" rx="2" fill="#0a0a0a" stroke="currentColor" stroke-width="1.5" transform="rotate(8 26 19)"/>
+            <text x="20" y="18" font-size="9" fill="currentColor" font-family="Playfair Display, serif" transform="rotate(8 26 19)">A</text>
+          </svg>
+        </span>
+        <span class="nav__name">Ace Barbers</span>
+      </a>
+
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#booking">Book appointment</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contacts</a>
+        <a href="#" id="privacyLink">Privacy policy</a>
+        <a href="#" id="termsLink">Terms &amp; conditions</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">&#8593;</button>
+
+  <script src="scripts/marquee.js" defer></script>
+  <script src="scripts/app.js" defer></script>
+</body>
+</html>
