@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Ace Barbers — Where Style Meets Craft</title>
-  <meta name="description" content="Ace Barbers is a premium barbershop offering precision haircuts, beard grooming, and hot towel shaves in a relaxed, welcoming atmosphere.">
+  <title data-i18n="meta_title">Ace Barbers — Stilul Întâlnește Măiestria</title>
+  <meta name="description" data-i18n-content="meta_description" content="Ace Barbers este o frizerie premium care oferă tunsori de precizie, aranjarea bărbii și bărbierit cu prosop cald, într-o atmosferă relaxantă și primitoare.">
   <meta name="theme-color" content="#060607">
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♠️</text></svg>">
@@ -19,12 +19,12 @@
 </head>
 <body>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip_link">Sări la conținut</a>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a href="#top" class="nav__brand" aria-label="Ace Barbers home">
+      <a href="#top" class="nav__brand" aria-label="Ace Barbers — pagina principală" data-i18n-aria-label="brand_home_alt">
         <span class="nav__logo" aria-hidden="true">
           <svg viewBox="0 0 40 40" width="30" height="30">
             <rect x="4" y="8" width="20" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-8 14 21)"/>
@@ -35,24 +35,38 @@
         <span class="nav__name">Ace Barbers</span>
       </a>
 
-      <nav class="nav__links" aria-label="Primary">
-        <a href="#booking">Book appointment</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contacts</a>
-      </nav>
+      <div class="nav__right">
+        <nav class="nav__links" aria-label="Primary">
+          <a href="#booking" data-i18n="nav_booking">Programează-te</a>
+          <a href="#services" data-i18n="nav_services">Servicii</a>
+          <a href="#contact" data-i18n="nav_contact">Contact</a>
+        </nav>
 
-      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+        <div class="lang-toggle lang-toggle--desktop" data-active="ro" role="group" aria-label="Limbă" data-i18n-aria-label="lang_toggle_label">
+          <button type="button" class="lang-toggle__btn" data-lang="ro" aria-pressed="true">RO</button>
+          <button type="button" class="lang-toggle__btn" data-lang="en" aria-pressed="false">EN</button>
+          <span class="lang-toggle__thumb" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Comută meniul" data-i18n-aria-label="nav_toggle_alt" aria-expanded="false" aria-controls="mobileMenu">
         <span class="nav__toggle-line"></span>
         <span class="nav__toggle-line"></span>
       </button>
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
-      <a href="#booking">Book appointment</a>
-      <a href="#services">Services</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#barber">The Barber</a>
-      <a href="#contact">Contacts</a>
+      <a href="#booking" data-i18n="nav_booking">Programează-te</a>
+      <a href="#services" data-i18n="nav_services">Servicii</a>
+      <a href="#gallery" data-i18n="nav_gallery">Galerie</a>
+      <a href="#barber" data-i18n="nav_barber">Bărbierul</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+
+      <div class="lang-toggle lang-toggle--mobile mobile-menu__lang" data-active="ro" role="group" aria-label="Limbă" data-i18n-aria-label="lang_toggle_label">
+        <button type="button" class="lang-toggle__btn" data-lang="ro" aria-pressed="true">RO</button>
+        <button type="button" class="lang-toggle__btn" data-lang="en" aria-pressed="false">EN</button>
+        <span class="lang-toggle__thumb" aria-hidden="true"></span>
+      </div>
     </div>
   </header>
 
@@ -60,122 +74,129 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
-      <div class="hero__media hero__media--intro reveal-fade" role="img" aria-label="Barber's hands holding scissors and a trimmer, ready to work">
+      <div class="hero__media hero__media--intro reveal-fade" role="img" aria-label="Mâinile unui bărbier ținând o foarfecă și un trimmer, pregătit de lucru" data-i18n-aria-label="hero_media_alt">
         <div class="hero__scrim"></div>
       </div>
 
       <div class="hero__content">
         <h1 class="hero__heading">
-          <span class="reveal-line"><span class="reveal-text">Where</span></span>
-          <span class="reveal-line"><span class="reveal-text">Style</span> <span class="hero__script reveal-text">Meets Craft</span></span>
+          <span class="reveal-line"><span class="reveal-text" data-i18n="hero_line1">Stilul</span></span>
+          <span class="reveal-line"><span class="reveal-text" data-i18n="hero_line2_start">Întâlnește</span> <span class="hero__script reveal-text" data-i18n="hero_line2_accent">Măiestria</span></span>
         </h1>
       </div>
 
       <a href="#booking" class="hero__cta hero__cta--intro reveal-fade">
-        <span>Book appointment</span>
+        <span data-i18n="hero_cta">Programează-te acum</span>
         <span class="hero__cta-arrow" aria-hidden="true">&#8594;</span>
       </a>
+
+      <div class="hero__scroll-cue reveal-fade" id="scrollCue" aria-hidden="true">
+        <svg width="14" height="24" viewBox="0 0 14 24" fill="none">
+          <path d="M7 1V17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M2 13L7 18L12 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
     </section>
 
     <!-- ============ SERVICES ============ -->
     <section class="services" id="services">
-      <h2 class="section-heading reveal-up">Our services</h2>
+      <h2 class="section-heading reveal-up" data-i18n="services_heading">Serviciile Noastre</h2>
 
       <ul class="service-list">
         <li class="service-row reveal-up">
           <span class="service-row__arrow" aria-hidden="true">&#8594;</span>
           <div class="service-row__info">
-            <h3>Classic Haircut</h3>
-            <p>Precision cut tailored to your style and face shape.</p>
+            <h3 data-i18n="svc_classic_title">Tuns Clasic</h3>
+            <p data-i18n="svc_classic_desc">Tunsoare de precizie, adaptată stilului și formei feței tale.</p>
           </div>
-          <div class="service-row__price"><span class="price-label">From</span> <span class="price-value">$35</span></div>
+          <div class="service-row__price"><span class="price-label" data-i18n="price_label">De la</span> <span class="price-value">35 RON</span></div>
         </li>
         <li class="service-row reveal-up">
           <span class="service-row__arrow" aria-hidden="true">&#8594;</span>
           <div class="service-row__info">
-            <h3>Skin Fade</h3>
-            <p>Clean fade with seamless blending and sharp detailing.</p>
+            <h3 data-i18n="svc_fade_title">Skin Fade</h3>
+            <p data-i18n="svc_fade_desc">Fade impecabil, cu tranziții perfecte și finisaje precise.</p>
           </div>
-          <div class="service-row__price"><span class="price-label">From</span> <span class="price-value">$40</span></div>
+          <div class="service-row__price"><span class="price-label" data-i18n="price_label">De la</span> <span class="price-value">40 RON</span></div>
         </li>
         <li class="service-row reveal-up">
           <span class="service-row__arrow" aria-hidden="true">&#8594;</span>
           <div class="service-row__info">
-            <h3>Beard Trim &amp; Shape</h3>
-            <p>Expert beard sculpting, lining, and finishing.</p>
+            <h3 data-i18n="svc_beard_title">Aranjare &amp; Conturare Barbă</h3>
+            <p data-i18n="svc_beard_desc">Sculptare expertă a bărbii, contur precis și finisaje impecabile.</p>
           </div>
-          <div class="service-row__price"><span class="price-label">From</span> <span class="price-value">$25</span></div>
+          <div class="service-row__price"><span class="price-label" data-i18n="price_label">De la</span> <span class="price-value">25 RON</span></div>
         </li>
         <li class="service-row reveal-up">
           <span class="service-row__arrow" aria-hidden="true">&#8594;</span>
           <div class="service-row__info">
-            <h3>Hot Towel Shave</h3>
-            <p>Traditional straight razor shave with hot towel treatment.</p>
+            <h3 data-i18n="svc_shave_title">Bărbierit cu Prosop Cald</h3>
+            <p data-i18n="svc_shave_desc">Bărbierit tradițional cu briciul, completat de tratament cu prosop cald.</p>
           </div>
-          <div class="service-row__price"><span class="price-label">From</span> <span class="price-value">$30</span></div>
+          <div class="service-row__price"><span class="price-label" data-i18n="price_label">De la</span> <span class="price-value">30 RON</span></div>
         </li>
         <li class="service-row reveal-up">
           <span class="service-row__arrow" aria-hidden="true">&#8594;</span>
           <div class="service-row__info">
-            <h3>Haircut &amp; Beard Combo</h3>
-            <p>Complete grooming experience with haircut and beard styling.</p>
+            <h3 data-i18n="svc_combo_title">Combo Tuns &amp; Barbă</h3>
+            <p data-i18n="svc_combo_desc">Experiență completă de îngrijire — tuns și aranjarea bărbii.</p>
           </div>
-          <div class="service-row__price"><span class="price-label">From</span> <span class="price-value">$55</span></div>
+          <div class="service-row__price"><span class="price-label" data-i18n="price_label">De la</span> <span class="price-value">55 RON</span></div>
         </li>
         <li class="service-row reveal-up">
           <span class="service-row__arrow" aria-hidden="true">&#8594;</span>
           <div class="service-row__info">
-            <h3>Kids Haircut</h3>
-            <p>Stylish cuts for young gentlemen (under 12).</p>
+            <h3 data-i18n="svc_kids_title">Tuns Copii</h3>
+            <p data-i18n="svc_kids_desc">Tunsori la modă pentru micii domni (sub 12 ani).</p>
           </div>
-          <div class="service-row__price"><span class="price-label">From</span> <span class="price-value">$25</span></div>
+          <div class="service-row__price"><span class="price-label" data-i18n="price_label">De la</span> <span class="price-value">25 RON</span></div>
         </li>
         <li class="service-row reveal-up">
           <span class="service-row__arrow" aria-hidden="true">&#8594;</span>
           <div class="service-row__info">
-            <h3>Senior Haircut</h3>
-            <p>Professional haircut for gentlemen aged 65+.</p>
+            <h3 data-i18n="svc_senior_title">Tuns Seniori</h3>
+            <p data-i18n="svc_senior_desc">Tunsoare profesională pentru domnii cu vârsta de 65 de ani și peste.</p>
           </div>
-          <div class="service-row__price"><span class="price-label">From</span> <span class="price-value">$25</span></div>
+          <div class="service-row__price"><span class="price-label" data-i18n="price_label">De la</span> <span class="price-value">25 RON</span></div>
         </li>
         <li class="service-row reveal-up">
           <span class="service-row__arrow" aria-hidden="true">&#8594;</span>
           <div class="service-row__info">
-            <h3>Premium Grooming Package</h3>
-            <p>Haircut, beard trim, hot towel shave, wash, and styling.</p>
+            <h3 data-i18n="svc_premium_title">Pachet Premium de Îngrijire</h3>
+            <p data-i18n="svc_premium_desc">Tuns, aranjarea bărbii, bărbierit cu prosop cald, spălat și styling.</p>
           </div>
-          <div class="service-row__price"><span class="price-label">From</span> <span class="price-value">$75</span></div>
+          <div class="service-row__price"><span class="price-label" data-i18n="price_label">De la</span> <span class="price-value">75 RON</span></div>
         </li>
       </ul>
     </section>
 
     <!-- ============ GALLERY ============ -->
     <section class="gallery" id="gallery">
-      <h2 class="section-heading reveal-up">Gallery</h2>
+      <h2 class="section-heading reveal-up" data-i18n="gallery_heading">Galerie</h2>
 
       <div class="gallery__marquee reveal-scale">
         <div class="marquee-viewport" data-marquee data-direction="left" data-speed="26">
           <div class="marquee-row__track" data-marquee-track>
-            <img src="https://picsum.photos/id/1005/600/450" alt="Gallery photo 1" loading="lazy">
-            <img src="https://picsum.photos/id/1011/600/450" alt="Gallery photo 2" loading="lazy">
-            <img src="https://picsum.photos/id/1015/600/450" alt="Gallery photo 3" loading="lazy">
-            <img src="https://picsum.photos/id/1016/600/450" alt="Gallery photo 4" loading="lazy">
-            <img src="https://picsum.photos/id/1018/600/450" alt="Gallery photo 5" loading="lazy">
-            <img src="https://picsum.photos/id/1020/600/450" alt="Gallery photo 6" loading="lazy">
-            <img src="https://picsum.photos/id/1024/600/450" alt="Gallery photo 7" loading="lazy">
-            <img src="https://picsum.photos/id/1027/600/450" alt="Gallery photo 8" loading="lazy">
+            <img src="https://picsum.photos/id/1005/600/450" alt="Fotografie din galerie 1" data-i18n-alt="gallery_photo_1" loading="lazy">
+            <img src="https://picsum.photos/id/1011/600/450" alt="Fotografie din galerie 2" data-i18n-alt="gallery_photo_2" loading="lazy">
+            <img src="https://picsum.photos/id/1015/600/450" alt="Fotografie din galerie 3" data-i18n-alt="gallery_photo_3" loading="lazy">
+            <img src="https://picsum.photos/id/1016/600/450" alt="Fotografie din galerie 4" data-i18n-alt="gallery_photo_4" loading="lazy">
+            <img src="https://picsum.photos/id/1018/600/450" alt="Fotografie din galerie 5" data-i18n-alt="gallery_photo_5" loading="lazy">
+            <img src="https://picsum.photos/id/1020/600/450" alt="Fotografie din galerie 6" data-i18n-alt="gallery_photo_6" loading="lazy">
+            <img src="https://picsum.photos/id/1024/600/450" alt="Fotografie din galerie 7" data-i18n-alt="gallery_photo_7" loading="lazy">
+            <img src="https://picsum.photos/id/1027/600/450" alt="Fotografie din galerie 8" data-i18n-alt="gallery_photo_8" loading="lazy">
           </div>
         </div>
         <div class="marquee-viewport" data-marquee data-direction="right" data-speed="22">
           <div class="marquee-row__track" data-marquee-track>
-            <img src="https://picsum.photos/id/1035/600/450" alt="Gallery photo 9" loading="lazy">
-            <img src="https://picsum.photos/id/1041/600/450" alt="Gallery photo 10" loading="lazy">
-            <img src="https://picsum.photos/id/1043/600/450" alt="Gallery photo 11" loading="lazy">
-            <img src="https://picsum.photos/id/1050/600/450" alt="Gallery photo 12" loading="lazy">
-            <img src="https://picsum.photos/id/1053/600/450" alt="Gallery photo 13" loading="lazy">
-            <img src="https://picsum.photos/id/1060/600/450" alt="Gallery photo 14" loading="lazy">
-            <img src="https://picsum.photos/id/1062/600/450" alt="Gallery photo 15" loading="lazy">
-            <img src="https://picsum.photos/id/1069/600/450" alt="Gallery photo 16" loading="lazy">
+            <img src="https://picsum.photos/id/1035/600/450" alt="Fotografie din galerie 9" data-i18n-alt="gallery_photo_9" loading="lazy">
+            <img src="https://picsum.photos/id/1041/600/450" alt="Fotografie din galerie 10" data-i18n-alt="gallery_photo_10" loading="lazy">
+            <img src="https://picsum.photos/id/1043/600/450" alt="Fotografie din galerie 11" data-i18n-alt="gallery_photo_11" loading="lazy">
+            <img src="https://picsum.photos/id/1050/600/450" alt="Fotografie din galerie 12" data-i18n-alt="gallery_photo_12" loading="lazy">
+            <img src="https://picsum.photos/id/1053/600/450" alt="Fotografie din galerie 13" data-i18n-alt="gallery_photo_13" loading="lazy">
+            <img src="https://picsum.photos/id/1060/600/450" alt="Fotografie din galerie 14" data-i18n-alt="gallery_photo_14" loading="lazy">
+            <img src="https://picsum.photos/id/1062/600/450" alt="Fotografie din galerie 15" data-i18n-alt="gallery_photo_15" loading="lazy">
+            <img src="https://picsum.photos/id/1069/600/450" alt="Fotografie din galerie 16" data-i18n-alt="gallery_photo_16" loading="lazy">
           </div>
         </div>
       </div>
@@ -184,43 +205,43 @@
     <!-- ============ TESTIMONIALS ============ -->
     <section class="testimonials" id="testimonials">
       <div class="testimonials__head">
-        <h2 class="section-heading reveal-up">What They Say</h2>
+        <h2 class="section-heading reveal-up" data-i18n="testimonials_heading">Ce Spun Clienții</h2>
         <div class="testimonials__rating reveal-up">
           <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-          <span>5.0 (1250 reviews)</span>
+          <span data-i18n="testimonials_rating">5.0 (1250 recenzii)</span>
         </div>
       </div>
 
-      <div class="testimonials__marquee reveal-up" data-marquee data-direction="left" data-speed="18" role="region" aria-label="Client testimonials, drag to browse">
+      <div class="testimonials__marquee reveal-up" data-marquee data-direction="left" data-speed="18" role="region" aria-label="Testimoniale ale clienților, trage pentru a răsfoi" data-i18n-aria-label="testimonials_aria">
         <div class="testimonials__track" data-marquee-track>
           <blockquote class="testimonial">
             <time datetime="2026-04-18">18.04.2026</time>
-            <p>&ldquo;Sharpest fade I&rsquo;ve ever had &mdash; pure craft.&rdquo;</p>
+            <p data-i18n="testimonial_1">&ldquo;Cel mai reușit fade pe care l-am avut vreodată &mdash; măiestrie pură.&rdquo;</p>
             <cite>Marcus T.</cite>
           </blockquote>
           <blockquote class="testimonial">
             <time datetime="2026-05-27">27.05.2026</time>
-            <p>&ldquo;Walked out feeling like a brand new man.&rdquo;</p>
+            <p data-i18n="testimonial_2">&ldquo;Am ieșit simțindu-mă un om complet nou.&rdquo;</p>
             <cite>Daniel R.</cite>
           </blockquote>
           <blockquote class="testimonial">
             <time datetime="2026-06-09">09.06.2026</time>
-            <p>&ldquo;Best barbershop in town, hands down.&rdquo;</p>
+            <p data-i18n="testimonial_3">&ldquo;Cea mai bună frizerie din oraș, fără discuție.&rdquo;</p>
             <cite>Elias V.</cite>
           </blockquote>
           <blockquote class="testimonial">
             <time datetime="2026-06-21">21.06.2026</time>
-            <p>&ldquo;Consistent, precise, and never rushed. Every visit.&rdquo;</p>
+            <p data-i18n="testimonial_4">&ldquo;Constant, precis și niciodată grăbit. La fiecare vizită.&rdquo;</p>
             <cite>Noah P.</cite>
           </blockquote>
           <blockquote class="testimonial">
             <time datetime="2026-07-05">05.07.2026</time>
-            <p>&ldquo;The hot towel shave alone is worth the trip.&rdquo;</p>
+            <p data-i18n="testimonial_5">&ldquo;Doar bărbieritul cu prosop cald merită drumul până aici.&rdquo;</p>
             <cite>Ryan K.</cite>
           </blockquote>
           <blockquote class="testimonial">
             <time datetime="2026-07-19">19.07.2026</time>
-            <p>&ldquo;Found my barber for life. Ask for Oliver.&rdquo;</p>
+            <p data-i18n="testimonial_6">&ldquo;Mi-am găsit bărbierul pe viață. Cereți-l pe Oliver.&rdquo;</p>
             <cite>James H.</cite>
           </blockquote>
         </div>
@@ -229,18 +250,18 @@
 
     <!-- ============ MEET THE BARBER ============ -->
     <section class="barber" id="barber">
-      <h2 class="section-heading reveal-up">Meet the Barber</h2>
+      <h2 class="section-heading reveal-up" data-i18n="barber_heading">Cunoaște-l pe Bărbier</h2>
       <div class="barber__grid">
         <div class="barber__photo reveal-scale">
-          <img src="assets/images/team-1.jpg" alt="Portrait of Oliver Hayes, founder and master barber" loading="lazy">
+          <img src="assets/images/team-1.jpg" alt="Portret al lui Oliver Hayes, fondator și maestru bărbier" data-i18n-alt="barber_photo_alt" loading="lazy">
         </div>
         <div class="barber__content reveal-up">
-          <p class="barber__eyebrow">Founder &amp; Master Barber</p>
+          <p class="barber__eyebrow" data-i18n="barber_eyebrow">Fondator &amp; Maestru Bărbier</p>
           <h3 class="barber__name">Oliver Hayes</h3>
-          <p class="barber__bio">Fifteen years behind the chair taught Oliver one thing: a great cut is equal parts precision and instinct. Trained in classic barbering and built for modern fades, he founded Ace Barbers on a simple idea &mdash; one barber, one client, full attention, every time.</p>
+          <p class="barber__bio" data-i18n="barber_bio">Cincisprezece ani petrecuți la scaunul de bărbier l-au învățat pe Oliver un singur lucru: o tunsoare reușită înseamnă în egală măsură precizie și instinct. Format în tehnicile clasice de bărbierit și pasionat de fade-urile moderne, a fondat Ace Barbers pornind de la o idee simplă — un singur bărbier, un singur client, atenție deplină, de fiecare dată.</p>
           <div class="barber__signature">
-            <span class="barber__signature-label">Signature Style</span>
-            <p class="barber__signature-text">Sharp fades, textured crops, and hot towel finishes &mdash; built to move with you, not just look good in the mirror.</p>
+            <span class="barber__signature-label" data-i18n="barber_signature_label">Stil Semnătură</span>
+            <p class="barber__signature-text" data-i18n="barber_signature_text">Fade-uri precise, tunsori texturate și finisaje cu prosop cald — gândite să se miște odată cu tine, nu doar să arate bine în oglindă.</p>
           </div>
         </div>
       </div>
@@ -248,19 +269,19 @@
 
     <!-- ============ NUMBERS ============ -->
     <section class="numbers">
-      <h2 class="section-heading reveal-up">The Numbers</h2>
+      <h2 class="section-heading reveal-up" data-i18n="numbers_heading">Cifrele Noastre</h2>
       <div class="numbers__grid">
         <div class="stat reveal-up">
           <span class="stat__value" data-count-to="15" data-suffix="+">0</span>
-          <span class="stat__label">Years of experience</span>
+          <span class="stat__label" data-i18n="numbers_experience">Ani de experiență</span>
         </div>
         <div class="stat reveal-up">
           <span class="stat__value" data-count-to="12" data-suffix="k">0</span>
-          <span class="stat__label">Happy clients</span>
+          <span class="stat__label" data-i18n="numbers_clients">Clienți mulțumiți</span>
         </div>
         <div class="stat reveal-up">
           <span class="stat__value" data-count-to="5" data-decimal="1">0</span>
-          <span class="stat__label">Client rating</span>
+          <span class="stat__label" data-i18n="numbers_rating">Evaluare clienți</span>
         </div>
       </div>
     </section>
@@ -268,58 +289,58 @@
     <!-- ============ BOOKING ============ -->
     <section class="booking" id="booking">
       <div class="booking__head">
-        <h2 class="section-heading section-heading--tight reveal-up">Book Your Next Cut</h2>
-        <p class="booking__lede reveal-up">Choose a service, pick a time, and we&rsquo;ll confirm.</p>
+        <h2 class="section-heading section-heading--tight reveal-up" data-i18n="booking_heading">Programează-te Acum</h2>
+        <p class="booking__lede reveal-up" data-i18n="booking_lede">Alege un serviciu, o oră potrivită, iar noi confirmăm.</p>
       </div>
 
       <form class="booking__form reveal-up" id="bookingForm" novalidate>
         <input type="hidden" name="master" value="Oliver Hayes">
 
         <div class="master-preview" id="masterPreview">
-          <img src="assets/images/team-1.jpg" alt="Oliver Hayes, master barber" id="masterPreviewImg">
+          <img src="assets/images/team-1.jpg" alt="Oliver Hayes, maestru bărbier" data-i18n-alt="master_preview_alt" id="masterPreviewImg">
           <div class="master-preview__info">
             <span class="master-preview__name" id="masterPreviewName">Oliver Hayes</span>
-            <span class="master-preview__role">Founder &amp; Master Barber</span>
+            <span class="master-preview__role" data-i18n="barber_eyebrow">Fondator &amp; Maestru Bărbier</span>
           </div>
         </div>
 
         <div class="field-row">
           <div class="field">
-            <label for="service">Service</label>
+            <label for="service" data-i18n="field_service">Serviciu</label>
             <select id="service" name="service" required>
-              <option value="Classic Haircut">Classic Haircut &mdash; $35</option>
-              <option value="Skin Fade">Skin Fade &mdash; $40</option>
-              <option value="Beard Trim &amp; Shape">Beard Trim &amp; Shape &mdash; $25</option>
-              <option value="Hot Towel Shave">Hot Towel Shave &mdash; $30</option>
-              <option value="Haircut &amp; Beard Combo">Haircut &amp; Beard Combo &mdash; $55</option>
-              <option value="Kids Haircut">Kids Haircut &mdash; $25</option>
-              <option value="Senior Haircut">Senior Haircut &mdash; $25</option>
-              <option value="Premium Grooming Package">Premium Grooming Package &mdash; $75</option>
+              <option value="Classic Haircut" data-i18n="opt_classic">Tuns Clasic &mdash; 35 RON</option>
+              <option value="Skin Fade" data-i18n="opt_fade">Skin Fade &mdash; 40 RON</option>
+              <option value="Beard Trim &amp; Shape" data-i18n="opt_beard">Aranjare &amp; Conturare Barbă &mdash; 25 RON</option>
+              <option value="Hot Towel Shave" data-i18n="opt_shave">Bărbierit cu Prosop Cald &mdash; 30 RON</option>
+              <option value="Haircut &amp; Beard Combo" data-i18n="opt_combo">Combo Tuns &amp; Barbă &mdash; 55 RON</option>
+              <option value="Kids Haircut" data-i18n="opt_kids">Tuns Copii &mdash; 25 RON</option>
+              <option value="Senior Haircut" data-i18n="opt_senior">Tuns Seniori &mdash; 25 RON</option>
+              <option value="Premium Grooming Package" data-i18n="opt_premium">Pachet Premium de Îngrijire &mdash; 75 RON</option>
             </select>
           </div>
           <div class="field">
-            <label for="date">Preferred date</label>
+            <label for="date" data-i18n="field_date">Data preferată</label>
             <input type="date" id="date" name="date" required>
           </div>
         </div>
 
         <div class="field-row">
           <div class="field">
-            <label for="name">Your name</label>
-            <input type="text" id="name" name="name" placeholder="John Smith" autocomplete="name" required>
+            <label for="name" data-i18n="field_name">Numele tău</label>
+            <input type="text" id="name" name="name" placeholder="Andrei Popescu" data-i18n-placeholder="name_placeholder" autocomplete="name" required>
           </div>
           <div class="field">
-            <label for="phone">Phone number</label>
+            <label for="phone" data-i18n="field_phone">Număr de telefon</label>
             <input type="tel" id="phone" name="phone" placeholder="+1 (310) 555-0163" autocomplete="tel" required>
           </div>
         </div>
 
         <div class="booking__actions">
           <button type="submit" class="btn--cta">
-            <span>Confirm appointment</span>
+            <span data-i18n="booking_submit">Confirmă programarea</span>
             <span class="btn--cta-arrow" aria-hidden="true">&#8594;</span>
           </button>
-          <button type="reset" class="booking__reset">Start over</button>
+          <button type="reset" class="booking__reset" data-i18n="booking_reset">Începe din nou</button>
         </div>
 
         <p class="booking__status" id="bookingStatus" role="status" aria-live="polite"></p>
@@ -340,7 +361,8 @@
           loading="lazy"
           tabindex="-1"
           referrerpolicy="no-referrer-when-downgrade"
-          title="Map showing the Ace Barbers location"
+          title="Hartă cu locația Ace Barbers"
+          data-i18n-title="map_title"
         ></iframe>
         <div class="location__map-scrim"></div>
       </div>
@@ -354,12 +376,12 @@
             </svg>
           </span>
 
-          <p class="location__eyebrow">Visit Us</p>
+          <p class="location__eyebrow" data-i18n="location_eyebrow">Vizitează-ne</p>
           <h3 class="location__address">7425 Melrose Ave,<br>Los Angeles, CA 90046</h3>
-          <p class="location__hours">Mon&ndash;Fri 9am&ndash;8.30pm &middot; Sat 10am&ndash;6.30pm &middot; Sun Closed</p>
+          <p class="location__hours" data-i18n="location_hours">Lun&ndash;Vin 9:00&ndash;20:30 &middot; Sâm 10:00&ndash;18:30 &middot; Dum Închis</p>
 
           <a href="https://www.google.com/maps/dir/?api=1&destination=7425+Melrose+Ave,+Los+Angeles,+CA+90046" target="_blank" rel="noopener noreferrer" class="location__cta">
-            <span>Get Directions</span>
+            <span data-i18n="location_cta">Vezi Traseul</span>
             <span class="location__cta-arrow" aria-hidden="true">&#8594;</span>
           </a>
         </div>
@@ -374,12 +396,12 @@
       <div class="footer__hero-inner">
         <h2 class="footer__wordmark">Ace Barbers</h2>
         <div class="footer__columns">
-          <p class="footer__copy">At Ace Barbers, every appointment is built around <strong>precision, craftsmanship, and personal style.</strong> Our experienced barbers combine classic techniques with modern trends to deliver sharp haircuts, expert beard grooming, and a <strong>relaxed experience in a welcoming atmosphere.</strong></p>
+          <p class="footer__copy" data-i18n-html="footer_copy">La Ace Barbers, fiecare programare este construită în jurul <strong>preciziei, măiestriei și stilului personal.</strong> Bărbierii noștri experimentați îmbină tehnicile clasice cu tendințele moderne pentru tunsori impecabile, îngrijire expertă a bărbii și o <strong>experiență relaxantă, într-o atmosferă primitoare.</strong></p>
           <div class="footer__hours">
-            <p class="footer__hours-title">Opening Hours:</p>
-            <p>Mon to Fri: 9.00am &ndash; 8.30pm</p>
-            <p>Sat: 10.00am &ndash; 6.30pm</p>
-            <p>Sun: Closed</p>
+            <p class="footer__hours-title" data-i18n="footer_hours_title">Program de Funcționare:</p>
+            <p data-i18n="footer_hours_1">Luni &ndash; Vineri: 9:00 &ndash; 20:30</p>
+            <p data-i18n="footer_hours_2">Sâmbătă: 10:00 &ndash; 18:30</p>
+            <p data-i18n="footer_hours_3">Duminică: Închis</p>
           </div>
         </div>
       </div>
@@ -388,7 +410,7 @@
     <div class="footer__divider" aria-hidden="true"></div>
 
     <div class="footer__bottom">
-      <a href="#top" class="nav__brand footer__brand">
+      <a href="#top" class="nav__brand footer__brand" aria-label="Ace Barbers — pagina principală" data-i18n-aria-label="brand_home_alt">
         <span class="nav__logo" aria-hidden="true">
           <svg viewBox="0 0 40 40" width="26" height="26">
             <rect x="4" y="8" width="20" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-8 14 21)"/>
@@ -400,19 +422,20 @@
       </a>
 
       <nav class="footer__links" aria-label="Footer">
-        <a href="#booking">Book appointment</a>
-        <a href="#services">Services</a>
-        <a href="#location">Visit Us</a>
-        <a href="#contact">Contacts</a>
-        <a href="#" id="privacyLink">Privacy policy</a>
-        <a href="#" id="termsLink">Terms &amp; conditions</a>
+        <a href="#booking" data-i18n="nav_booking">Programează-te</a>
+        <a href="#services" data-i18n="nav_services">Servicii</a>
+        <a href="#location" data-i18n="location_eyebrow">Vizitează-ne</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+        <a href="#" id="privacyLink" data-i18n="footer_privacy">Politica de confidențialitate</a>
+        <a href="#" id="termsLink" data-i18n="footer_terms">Termeni &amp; condiții</a>
       </nav>
     </div>
   </footer>
 
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">&#8593;</button>
+  <button class="back-to-top" id="backToTop" aria-label="Înapoi sus" data-i18n-aria-label="back_to_top">&#8593;</button>
 
   <script src="scripts/marquee.js" defer></script>
+  <script src="scripts/i18n.js" defer></script>
   <script src="scripts/app.js" defer></script>
 </body>
 </html>

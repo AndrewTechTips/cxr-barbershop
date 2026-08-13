@@ -36,7 +36,7 @@
 /* =========================================================
    Reset
    ========================================================= */
-*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -59,7 +59,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 button, select, input { font-family: inherit; }
 h1, h2, h3, p, blockquote, figure { margin: 0; }
 
-button { cursor: pointer; }
+button, a { cursor: pointer; }
 
 .skip-link {
   position: absolute;
@@ -95,20 +95,73 @@ button { cursor: pointer; }
 .section-heading--tight { margin-bottom: 0.25rem; }
 
 /* =========================================================
+   Text-expansion safety net (RO strings run longer than EN)
+   ========================================================= */
+.section-heading,
+.hero__heading,
+.barber__name,
+.footer__wordmark,
+.location__address,
+.service-row__info h3 {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.service-row__info p,
+.barber__bio,
+.barber__signature-text,
+.testimonial p,
+.footer__copy,
+.booking__lede,
+.location__hours,
+.footer__hours,
+.hero__cta span,
+.btn--cta span,
+.location__cta span {
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* =========================================================
    Scroll reveal states (JS toggles .is-visible)
    ========================================================= */
 .reveal-up,
-.reveal-line .reveal-text {
+.reveal-line .reveal-text,
+.reveal-fade,
+.reveal-scale {
+  will-change: transform, opacity;
+}
+.reveal-up.is-visible,
+.reveal-line .reveal-text.is-visible,
+.reveal-fade.is-visible,
+.reveal-scale.is-visible {
+  will-change: auto;
+}
+
+.reveal-up {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
-.reveal-up.is-visible,
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mask reveal: the line wrapper clips, the inner text span is the thing
+   that actually slides — inline-block so translateY resolves against its
+   own line height instead of the (unpredictable) inline box. */
+.reveal-line { display: block; overflow: hidden; }
+.reveal-line .reveal-text {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
 .reveal-line .reveal-text.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
-.reveal-line { display: block; overflow: hidden; }
 
 .reveal-fade {
   opacity: 0;
@@ -180,6 +233,12 @@ button { cursor: pointer; }
   white-space: nowrap;
 }
 
+.nav__right {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
 .nav__links {
   display: flex;
   align-items: center;
@@ -190,6 +249,7 @@ button { cursor: pointer; }
 .nav__links a {
   position: relative;
   padding: 0.4rem 0;
+  white-space: nowrap;
 }
 .nav__links a::after {
   content: "";
@@ -202,6 +262,62 @@ button { cursor: pointer; }
 }
 .nav__links a:hover::after,
 .nav__links a:focus-visible::after { right: 0; }
+
+/* ---------------------------------------------------------
+   Language toggle — RO | EN pill with a sliding glass thumb
+   --------------------------------------------------------- */
+.lang-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color var(--dur) var(--ease);
+}
+.lang-toggle:hover { border-color: var(--line-strong); }
+
+.lang-toggle__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  height: calc(100% - 6px);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.5);
+  transition: transform var(--dur) var(--ease);
+}
+.lang-toggle[data-active="en"] .lang-toggle__thumb {
+  transform: translateX(100%);
+}
+
+.lang-toggle__btn {
+  position: relative;
+  z-index: 1;
+  min-width: 2.6rem;
+  min-height: 30px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dim);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.4rem 0.7rem;
+  transition: color var(--dur) var(--ease);
+}
+.lang-toggle__btn:hover { color: var(--white); }
+.lang-toggle__btn[aria-pressed="true"] { color: var(--white); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-toggle__thumb { transition: none; }
+}
 
 .nav__toggle {
   display: none;
@@ -244,19 +360,63 @@ button { cursor: pointer; }
   padding: 0.85rem 0;
   font-size: 1.05rem;
   border-bottom: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
 }
 .mobile-menu a:last-child { border-bottom: none; }
 
+.mobile-menu.is-open a {
+  opacity: 1;
+  transform: translateY(0);
+}
+.mobile-menu.is-open a:nth-child(1) { transition-delay: 0.1s; }
+.mobile-menu.is-open a:nth-child(2) { transition-delay: 0.2s; }
+.mobile-menu.is-open a:nth-child(3) { transition-delay: 0.3s; }
+.mobile-menu.is-open a:nth-child(4) { transition-delay: 0.4s; }
+.mobile-menu.is-open a:nth-child(5) { transition-delay: 0.5s; }
+
+.mobile-menu__lang {
+  align-self: center;
+  margin-top: 0.85rem;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.mobile-menu.is-open .mobile-menu__lang {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.6s;
+}
+
 @media (max-width: 860px) {
   .nav__links { display: none; }
+  .lang-toggle--desktop { display: none; }
   .nav__toggle { display: inline-flex; align-items: center; justify-content: center; }
   .mobile-menu {
-    display: none;
+    display: flex;
     position: fixed;
     top: var(--nav-h);
     left: 0; right: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--dur) var(--ease), visibility var(--dur);
   }
-  .mobile-menu.is-open { display: flex; }
+  .mobile-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu a,
+  .mobile-menu__lang {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* =========================================================
@@ -277,17 +437,25 @@ button { cursor: pointer; }
   background-image: var(--hero-image);
   background-size: cover;
   background-position: center;
+  transform: scale(1.05);
+  /* Slower than --dur on purpose — a lingering, cinematic settle rather
+     than the snappier timing used for UI chrome elsewhere on the page. */
+  transition: opacity 1.4s var(--ease), transform 2.2s var(--ease);
 }
+.hero__media.is-visible { transform: scale(1); }
 .hero__media--intro { transition-delay: 0s; }
-.hero__heading .reveal-text { transition-delay: 0.3s; }
-.hero__cta--intro { transition-delay: 0.65s; }
+.hero__heading .reveal-text { transition-duration: 1s; }
+/* Line-by-line stagger: each mask opens a beat after the previous one. */
+.hero__heading .reveal-line:nth-of-type(1) .reveal-text { transition-delay: 0.25s; }
+.hero__heading .reveal-line:nth-of-type(2) .reveal-text { transition-delay: 0.45s; }
+.hero__cta--intro { transition-delay: 0.95s; }
 .hero__scrim {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-    linear-gradient(to bottom, rgba(6,6,7,0.75) 0%, rgba(6,6,7,0.15) 30%, rgba(6,6,7,0.35) 70%, rgba(6,6,7,0.95) 100%),
-    linear-gradient(to right, rgba(6,6,7,0.35), rgba(6,6,7,0));
+    linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.32)),
+    linear-gradient(to bottom, rgba(6,6,7,0.5) 0%, rgba(6,6,7,0.08) 30%, rgba(6,6,7,0.22) 70%, rgba(6,6,7,0.68) 100%),
+    linear-gradient(to right, rgba(6,6,7,0.22), rgba(6,6,7,0));
 }
 
 .hero__content {
@@ -304,6 +472,7 @@ button { cursor: pointer; }
   line-height: 0.92;
   letter-spacing: -0.01em;
   max-width: 22ch;
+  text-shadow: 0 4px 32px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 .hero__script {
   font-style: italic;
@@ -335,6 +504,102 @@ button { cursor: pointer; }
 }
 .hero__cta-arrow { transition: transform var(--dur) var(--ease); }
 .hero__cta:hover .hero__cta-arrow { transform: translateX(6px); }
+
+/* Idle "breathe" invitation to tap — a separate blurred layer behind the
+   button so only opacity/transform animate (box-shadow would repaint on
+   every frame; this stays on the compositor). Starts once the entrance
+   settles, pauses on hover so it doesn't fight the hover state. */
+.hero__cta::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  background: rgba(255, 255, 255, 0.16);
+  filter: blur(16px);
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+  z-index: -1;
+  animation: heroCtaGlow 3.2s var(--ease) infinite;
+  animation-delay: 1.7s;
+}
+.hero__cta:hover::after,
+.hero__cta:focus-visible::after {
+  animation-play-state: paused;
+}
+@keyframes heroCtaGlow {
+  0%, 100% { opacity: 0.12; transform: scale(0.94); }
+  50% { opacity: 0.5; transform: scale(1.06); }
+}
+
+/* ---------------------------------------------------------
+   Scroll cue — bounces to invite a scroll, fades out for good
+   the moment the visitor actually scrolls (see app.js).
+   --------------------------------------------------------- */
+.hero__scroll-cue {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: clamp(1rem, 3vw, 1.75rem);
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+.hero__scroll-cue svg {
+  display: block;
+  animation: heroScrollCue 2.2s var(--ease) infinite;
+}
+.hero__scroll-cue.is-hidden { opacity: 0 !important; }
+@keyframes heroScrollCue {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(6px); opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__cta::after { animation: none; opacity: 0.2; }
+  .hero__scroll-cue svg { animation: none; }
+}
+
+@media (max-width: 768px) {
+  /* 0.92 line-height sits shorter than the font's actual glyph height at
+     this size, clipping descenders (e.g. the "y" in "Style") against the
+     reveal-line mask's overflow:hidden. */
+  .hero__heading {
+    line-height: 1.3;
+  }
+
+  /* Full-bleed centered layout: text floats over the middle of the photo
+     instead of being pinned to the bottom edge. */
+  .hero {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: clamp(1.75rem, 6vw, 2.5rem);
+  }
+  .hero__content {
+    padding-bottom: 0;
+  }
+  .hero__cta {
+    margin: 0 var(--gutter);
+  }
+
+  /* hero1.jpg's lit subject (the hands/tools against a near-black
+     background) sits slightly right and below the image's own geometric
+     center — measured centroid ≈ 52%/57%. Plain "center" crops the
+     trimmer on tall mobile ratios, so the anchor is nudged to match. */
+  .hero__media {
+    background-position: 52% 56% !important;
+  }
+
+  /* The bottom-heavy scrim no longer makes sense once the text is
+     centered — swap it for a soft pool of contrast right behind the
+     text block, keeping the rest of the frame bright. */
+  .hero__scrim {
+    background:
+      radial-gradient(ellipse 85% 55% at 50% 50%, rgba(6,6,7,0.55) 0%, rgba(6,6,7,0.18) 45%, rgba(6,6,7,0.05) 72%),
+      linear-gradient(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.18)),
+      linear-gradient(to bottom, rgba(6,6,7,0.32) 0%, rgba(6,6,7,0.1) 100%);
+  }
+}
 
 /* =========================================================
    Section shell
@@ -981,7 +1246,15 @@ button { cursor: pointer; }
 .footer__hero {
   position: relative;
   background:
-    linear-gradient(to bottom, rgba(6, 6, 7, 0.35) 0%, rgba(6, 6, 7, 0.72) 55%, rgba(4, 4, 5, 0.97) 100%),
+    linear-gradient(
+      to bottom,
+      var(--bg) 0%,
+      rgba(6, 6, 7, 0.6) 6%,
+      rgba(6, 6, 7, 0.3) 18%,
+      rgba(6, 6, 7, 0.16) 32%,
+      rgba(6, 6, 7, 0.42) 55%,
+      rgba(4, 4, 5, 0.78) 100%
+    ),
     var(--footer-image);
   background-size: cover;
   background-position: center;
@@ -998,6 +1271,7 @@ button { cursor: pointer; }
   color: var(--white);
   line-height: 0.95;
   margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
 }
 .footer__columns {
   display: grid;
@@ -1009,10 +1283,20 @@ button { cursor: pointer; }
   color: var(--dim);
   font-size: clamp(0.95rem, 1.4vw, 1.05rem);
   max-width: 46ch;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
 }
 .footer__copy strong { color: var(--white); font-weight: 500; }
-.footer__hours { color: var(--dim); font-size: 0.95rem; line-height: 1.9; }
+.footer__hours { color: var(--dim); font-size: 0.95rem; line-height: 1.9; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55); }
 .footer__hours-title { color: var(--white); margin-bottom: 0.35rem; }
+
+@media (max-width: 768px) {
+  /* hero2.jpg's two hands sit wide and slightly left of the image's own
+     center (centroid ≈ 46%) — nudge the anchor so cover-cropping on
+     narrow screens doesn't favor one hand over the other. */
+  .footer__hero {
+    background-position: 46% center !important;
+  }
+}
 
 .footer__divider {
   max-width: var(--container);

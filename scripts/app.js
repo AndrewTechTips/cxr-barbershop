@@ -40,10 +40,43 @@
   });
 
   /* ---------------------------------------------------------
+     Hero entrance — reveals immediately on DOM ready rather than
+     via scroll intersection, since on short mobile viewports the
+     CTA can sit right at the fold and never cross the observer's
+     threshold, leaving it stuck at opacity: 0.
+     --------------------------------------------------------- */
+  document.querySelectorAll(".hero .reveal-fade:not(#scrollCue), .hero .reveal-line .reveal-text").forEach((el) => {
+    el.classList.add("is-visible");
+  });
+
+  /* ---------------------------------------------------------
+     Hero scroll cue — bounces to invite a scroll, then fades
+     out for good the first time the visitor actually scrolls.
+     Its intro delay is set here (a one-time setTimeout) rather
+     than via CSS transition-delay, because transition-delay
+     would also apply to the later hide-on-scroll transition
+     and make it lag ~1.4s behind the actual scroll.
+     --------------------------------------------------------- */
+  const scrollCue = document.getElementById("scrollCue");
+  if (scrollCue) {
+    setTimeout(() => scrollCue.classList.add("is-visible"), prefersReducedMotion ? 0 : 1400);
+
+    const hideScrollCue = () => {
+      if (window.scrollY > 12) {
+        scrollCue.classList.add("is-hidden");
+        window.removeEventListener("scroll", hideScrollCue);
+      }
+    };
+    window.addEventListener("scroll", hideScrollCue, { passive: true });
+  }
+
+  /* ---------------------------------------------------------
      Scroll reveal animations
      --------------------------------------------------------- */
   if ("IntersectionObserver" in window && !prefersReducedMotion) {
-    const revealTargets = document.querySelectorAll(".reveal-up, .reveal-fade, .reveal-scale, .reveal-line .reveal-text");
+    const revealTargets = Array.from(
+      document.querySelectorAll(".reveal-up, .reveal-fade, .reveal-scale, .reveal-line .reveal-text")
+    ).filter((el) => !el.closest(".hero"));
 
     revealTargets.forEach((el, i) => {
       if (el.closest(".service-row, .gallery__item, .testimonial, .stat")) {
@@ -140,8 +173,10 @@
         bookingForm.reportValidity();
         return;
       }
-      const name = document.getElementById("name").value.trim();
-      bookingStatus.textContent = `Thanks, ${name.split(" ")[0] || "there"} — we'll confirm your appointment shortly.`;
+      const firstName = document.getElementById("name").value.trim().split(" ")[0];
+      bookingStatus.textContent = firstName
+        ? window.i18n.t("booking_success").replace("{name}", firstName)
+        : window.i18n.t("booking_success_generic");
       bookingStatus.classList.add("is-success");
     });
 
