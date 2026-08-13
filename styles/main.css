@@ -110,8 +110,24 @@ button { cursor: pointer; }
 }
 .reveal-line { display: block; overflow: hidden; }
 
+.reveal-fade {
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+.reveal-fade.is-visible { opacity: 1; }
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.reveal-scale.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .reveal-up, .reveal-line .reveal-text {
+  .reveal-up, .reveal-line .reveal-text, .reveal-fade, .reveal-scale {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -262,6 +278,9 @@ button { cursor: pointer; }
   background-size: cover;
   background-position: center;
 }
+.hero__media--intro { transition-delay: 0s; }
+.hero__heading .reveal-text { transition-delay: 0.3s; }
+.hero__cta--intro { transition-delay: 0.65s; }
 .hero__scrim {
   position: absolute;
   inset: 0;

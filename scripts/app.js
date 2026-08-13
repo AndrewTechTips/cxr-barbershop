@@ -43,7 +43,7 @@
      Scroll reveal animations
      --------------------------------------------------------- */
   if ("IntersectionObserver" in window && !prefersReducedMotion) {
-    const revealTargets = document.querySelectorAll(".reveal-up, .reveal-line .reveal-text");
+    const revealTargets = document.querySelectorAll(".reveal-up, .reveal-fade, .reveal-scale, .reveal-line .reveal-text");
 
     revealTargets.forEach((el, i) => {
       if (el.closest(".service-row, .gallery__item, .testimonial, .stat")) {
@@ -71,7 +71,7 @@
 
     revealTargets.forEach((el) => revealObserver.observe(el));
   } else {
-    document.querySelectorAll(".reveal-up, .reveal-line .reveal-text").forEach((el) => {
+    document.querySelectorAll(".reveal-up, .reveal-fade, .reveal-scale, .reveal-line .reveal-text").forEach((el) => {
       el.classList.add("is-visible");
     });
   }

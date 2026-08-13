@@ -13,6 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
+  <link rel="preload" as="image" href="assets/images/hero1.jpg">
+
   <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
@@ -58,7 +60,7 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
-      <div class="hero__media" role="img" aria-label="Barber's hands holding scissors and a trimmer, ready to work">
+      <div class="hero__media hero__media--intro reveal-fade" role="img" aria-label="Barber's hands holding scissors and a trimmer, ready to work">
         <div class="hero__scrim"></div>
       </div>
 
@@ -69,7 +71,7 @@
         </h1>
       </div>
 
-      <a href="#booking" class="hero__cta reveal-up">
+      <a href="#booking" class="hero__cta hero__cta--intro reveal-fade">
         <span>Book appointment</span>
         <span class="hero__cta-arrow" aria-hidden="true">&#8594;</span>
       </a>
@@ -151,7 +153,7 @@
     <section class="gallery" id="gallery">
       <h2 class="section-heading reveal-up">Gallery</h2>
 
-      <div class="gallery__marquee reveal-up">
+      <div class="gallery__marquee reveal-scale">
         <div class="marquee-viewport" data-marquee data-direction="left" data-speed="26">
           <div class="marquee-row__track" data-marquee-track>
             <img src="https://picsum.photos/id/1005/600/450" alt="Gallery photo 1" loading="lazy">
@@ -229,7 +231,7 @@
     <section class="barber" id="barber">
       <h2 class="section-heading reveal-up">Meet the Barber</h2>
       <div class="barber__grid">
-        <div class="barber__photo reveal-up">
+        <div class="barber__photo reveal-scale">
           <img src="assets/images/team-1.jpg" alt="Portrait of Oliver Hayes, founder and master barber" loading="lazy">
         </div>
         <div class="barber__content reveal-up">
