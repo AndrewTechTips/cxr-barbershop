@@ -329,21 +329,57 @@
       </div>
     </section>
 
+    <!-- ============ LOCATION ============ -->
+    <section class="location" id="location">
+      <div class="location__map" aria-hidden="true">
+        <iframe
+          class="location__map-frame"
+          src="https://www.google.com/maps?q=7425+Melrose+Ave,+Los+Angeles,+CA+90046&output=embed"
+          loading="lazy"
+          tabindex="-1"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Map showing the Ace Barbers location"
+        ></iframe>
+        <div class="location__map-scrim"></div>
+      </div>
+
+      <div class="location__inner">
+        <div class="location__card reveal-up">
+          <span class="location__pin" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C7.86 2 4.5 5.36 4.5 9.5C4.5 15.15 12 22 12 22C12 22 19.5 15.15 19.5 9.5C19.5 5.36 16.14 2 12 2Z" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="12" cy="9.5" r="2.6" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+          </span>
+
+          <p class="location__eyebrow">Visit Us</p>
+          <h3 class="location__address">7425 Melrose Ave,<br>Los Angeles, CA 90046</h3>
+          <p class="location__hours">Mon&ndash;Fri 9am&ndash;8.30pm &middot; Sat 10am&ndash;6.30pm &middot; Sun Closed</p>
+
+          <a href="https://www.google.com/maps/dir/?api=1&destination=7425+Melrose+Ave,+Los+Angeles,+CA+90046" target="_blank" rel="noopener noreferrer" class="location__cta">
+            <span>Get Directions</span>
+            <span class="location__cta-arrow" aria-hidden="true">&#8594;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer" id="contact">
-    <div class="footer__top">
-      <div class="footer__media" role="img" aria-label="Close-up of a barber's hands holding scissors and a trimmer"></div>
-      <div class="footer__intro">
+    <div class="footer__hero">
+      <div class="footer__hero-inner">
         <h2 class="footer__wordmark">Ace Barbers</h2>
-        <p class="footer__copy">At Ace Barbers, every appointment is built around <strong>precision, craftsmanship, and personal style.</strong> Our experienced barbers combine classic techniques with modern trends to deliver sharp haircuts, expert beard grooming, and a <strong>relaxed experience in a welcoming atmosphere.</strong></p>
-      </div>
-      <div class="footer__hours">
-        <p class="footer__hours-title">Opening Hours:</p>
-        <p>Mon to Fri: 9.00am &ndash; 8.30pm</p>
-        <p>Sat: 10.00am &ndash; 6.30pm</p>
-        <p>Sun: Closed</p>
+        <div class="footer__columns">
+          <p class="footer__copy">At Ace Barbers, every appointment is built around <strong>precision, craftsmanship, and personal style.</strong> Our experienced barbers combine classic techniques with modern trends to deliver sharp haircuts, expert beard grooming, and a <strong>relaxed experience in a welcoming atmosphere.</strong></p>
+          <div class="footer__hours">
+            <p class="footer__hours-title">Opening Hours:</p>
+            <p>Mon to Fri: 9.00am &ndash; 8.30pm</p>
+            <p>Sat: 10.00am &ndash; 6.30pm</p>
+            <p>Sun: Closed</p>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -364,6 +400,7 @@
       <nav class="footer__links" aria-label="Footer">
         <a href="#booking">Book appointment</a>
         <a href="#services">Services</a>
+        <a href="#location">Visit Us</a>
         <a href="#contact">Contacts</a>
         <a href="#" id="privacyLink">Privacy policy</a>
         <a href="#" id="termsLink">Terms &amp; conditions</a>

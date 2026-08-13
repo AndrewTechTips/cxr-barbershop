@@ -25,7 +25,8 @@
 
   --nav-h: 84px;
 
-  --barber-image: url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1920&auto=format&fit=crop");
+  --hero-image: url("../assets/images/hero1.jpg");
+  --footer-image: url("../assets/images/hero2.jpg");
 }
 
 @media (max-width: 640px) {
@@ -257,7 +258,7 @@ button { cursor: pointer; }
 .hero__media {
   position: absolute;
   inset: 0;
-  background-image: var(--barber-image);
+  background-image: var(--hero-image);
   background-size: cover;
   background-position: center;
 }
@@ -798,34 +799,178 @@ button { cursor: pointer; }
 }
 
 /* =========================================================
+   Location / Visit Us
+   ========================================================= */
+.location {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: clamp(520px, 58vw, 660px);
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.location__map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translateZ(0);
+  will-change: transform;
+}
+.location__map-frame {
+  position: absolute;
+  top: -14%;
+  left: -12%;
+  width: 124%;
+  height: 132%;
+  border: 0;
+  filter: invert(92%) hue-rotate(180deg) grayscale(35%) brightness(0.85) contrast(1.1);
+  pointer-events: none;
+  transform: translateZ(0);
+  will-change: filter, transform;
+  backface-visibility: hidden;
+}
+.location__map-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(100deg, rgba(6,6,7,0.92) 0%, rgba(6,6,7,0.65) 32%, rgba(6,6,7,0.25) 55%, rgba(6,6,7,0.55) 100%),
+    linear-gradient(to top, rgba(6,6,7,0.85) 0%, rgba(6,6,7,0) 40%);
+}
+
+.location__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.location__card {
+  max-width: 420px;
+  padding: clamp(2rem, 4vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+  background: rgba(10, 10, 11, 0.5);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.65);
+}
+
+.location__pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(201, 167, 105, 0.1);
+  color: var(--accent);
+}
+
+.location__eyebrow {
+  color: var(--dim);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.location__address {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  line-height: 1.25;
+  color: var(--white);
+  margin-top: -0.4rem;
+}
+
+.location__hours {
+  color: var(--dim);
+  font-size: 0.92rem;
+}
+
+.location__cta {
+  margin-top: 0.4rem;
+  border: 1px solid var(--line-strong);
+  padding: 0.9rem 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+  min-height: 44px;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.location__cta:hover,
+.location__cta:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1305;
+}
+.location__cta-arrow { transition: transform var(--dur) var(--ease); }
+.location__cta:hover .location__cta-arrow,
+.location__cta:focus-visible .location__cta-arrow { transform: translateX(6px); }
+
+@media (max-width: 768px) {
+  .location {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  /* Map becomes a fixed-height block at the top of the stack instead of a
+     full-bleed backdrop, so it never competes with the card for space. */
+  .location__map {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(240px, 58vw, 340px);
+    flex: none;
+  }
+  .location__map-scrim {
+    background: linear-gradient(to top, rgba(6, 6, 7, 0.75) 0%, rgba(6, 6, 7, 0.05) 55%, rgba(6, 6, 7, 0.25) 100%);
+  }
+
+  /* Card drops into normal document flow below the map — no overlay, no overlap. */
+  .location__inner {
+    position: relative;
+    padding: clamp(1.5rem, 6vw, 2rem) var(--gutter);
+  }
+  .location__card {
+    max-width: 100%;
+    padding: 1.75rem;
+  }
+  .location__address { font-size: 1.5rem; }
+}
+
+/* =========================================================
    Footer
    ========================================================= */
 .footer {
-  padding: clamp(3rem, 8vw, 6rem) var(--gutter) 0;
+  padding-top: clamp(3rem, 8vw, 6rem);
 }
-.footer__top {
-  max-width: var(--container);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 0.9fr 1.6fr 1fr;
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: end;
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
-}
-.footer__media {
+.footer__hero {
   position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background-image: var(--barber-image);
+  background:
+    linear-gradient(to bottom, rgba(6, 6, 7, 0.35) 0%, rgba(6, 6, 7, 0.72) 55%, rgba(4, 4, 5, 0.97) 100%),
+    var(--footer-image);
   background-size: cover;
   background-position: center;
+  padding: clamp(4rem, 12vw, 7rem) 5% clamp(2.5rem, 6vw, 4rem);
 }
-.footer__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.75));
+.footer__hero-inner {
+  max-width: var(--container);
+  margin: 0 auto;
 }
 .footer__wordmark {
   font-family: var(--font-display);
@@ -833,14 +978,20 @@ button { cursor: pointer; }
   font-size: clamp(3rem, 8vw, 6rem);
   color: var(--white);
   line-height: 0.95;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+.footer__columns {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
 }
 .footer__copy {
-  margin-top: 1.25rem;
-  color: var(--dim-2);
+  color: var(--dim);
   font-size: clamp(0.95rem, 1.4vw, 1.05rem);
   max-width: 46ch;
 }
-.footer__copy strong { color: var(--dim); font-weight: 500; }
+.footer__copy strong { color: var(--white); font-weight: 500; }
 .footer__hours { color: var(--dim); font-size: 0.95rem; line-height: 1.9; }
 .footer__hours-title { color: var(--white); margin-bottom: 0.35rem; }
 
@@ -860,7 +1011,7 @@ button { cursor: pointer; }
 .footer__bottom {
   max-width: var(--container);
   margin: 0 auto;
-  padding: clamp(1.5rem, 3vw, 2rem) 0 clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 3vw, 2rem) var(--gutter) clamp(2rem, 4vw, 3rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -877,8 +1028,7 @@ button { cursor: pointer; }
 .footer__links a:hover { color: var(--white); }
 
 @media (max-width: 860px) {
-  .footer__top { grid-template-columns: 1fr; }
-  .footer__media { aspect-ratio: 16/9; }
+  .footer__columns { grid-template-columns: 1fr; gap: clamp(1.75rem, 5vw, 2.5rem); }
 }
 
 /* =========================================================
