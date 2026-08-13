@@ -26,9 +26,7 @@ Ace Barbers is a premium, dark-mode barbershop website built as a pixel-perfect 
 
 ## 🌐 Live Demo
 
-**[View Live Site →](https://yourusername.github.io/ace-barbers/)**
-
-*(Replace with your deployed GitHub Pages URL)*
+**[View Live Site →](https://andrewtechtips.github.io/cxr-barbershop/)**
 
 ## ✨ Key Features
 
@@ -72,7 +70,7 @@ No build step, no dependencies — just a static file server.
 ```bash
 # 1. Clone the repository
 git clone https://github.com/AndrewTechTips/cxr-barbershop.git
-cd ace-barbers
+cd cxr-barbershop
 
 # 2. Open it locally
 # Easiest: open index.html directly in your browser, or
